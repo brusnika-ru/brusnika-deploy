@@ -23,6 +23,9 @@ server {
     {% set pass = location['pass'] | d( proxy_pass_default, true ) -%}
 
     location {{ location['name'] }} {
+        {% if location['pre_proxy_options'] is defined %}
+        {{ location['pre_proxy_options'] | indent(8) }}
+        {% endif %}
         proxy_pass http://{{ realm }}_{{ app_name }}-{{ location['container'] }}{{ end }};
         {% if location['proxy_options'] is defined %}
         {{ location['proxy_options'] | indent(8) }}
